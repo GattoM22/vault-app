@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171a23"><link rel="manifest" href="manifest.webmanifest">
+<title>VAULT — Notas privadas</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">◆</span><div><b>VAULT</b><small>TU ESPACIO PRIVADO</small></div></div><span id="status" class="status">Bloqueado</span></header>
+<main>
+<section id="setup" class="panel hidden">
+  <h1>Crear tu VAULT</h1><p>Elige una contraseña maestra. Se usará para cifrar tus notas en este dispositivo.</p>
+  <label>Contraseña maestra<input id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="Mínimo 12 caracteres"></label>
+  <label>Repite la contraseña<input id="repeatPassword" type="password" autocomplete="new-password"></label>
+  <button id="createBtn">Crear caja fuerte</button>
+  <p class="hint">Al crearla, se generará una clave de recuperación. Guárdala fuera del dispositivo. No podremos recuperarla si la pierdes.</p>
+</section>
+<section id="unlock" class="panel hidden">
+  <h1>Bienvenido</h1><p>Desbloquea tu caja fuerte para ver tus notas.</p>
+  <label>Contraseña maestra<input id="password" type="password" autocomplete="current-password"></label>
+  <button id="unlockBtn">Desbloquear</button>
+  <button id="recoveryToggle" class="secondary">Usar clave de recuperación</button>
+  <div id="recoveryArea" class="hidden"><label>Clave de recuperación<input id="recoveryInput" autocomplete="off" placeholder="Pega tu clave de recuperación"></label><button id="recoverBtn">Recuperar acceso</button></div>
+  <p id="unlockError" class="error"></p>
+</section>
+<section id="recoveryScreen" class="panel hidden">
+  <h1>Guarda tu clave</h1><p>Esta clave permite recuperar tus notas si olvidas la contraseña. Guárdala en un lugar seguro. No la compartas.</p>
+  <code id="recoveryDisplay" class="recovery"></code>
+  <button id="copyRecovery">Copiar clave</button><button id="confirmRecovery" class="secondary">La he guardado, continuar</button>
+  <p class="hint">VAULT no envía esta clave a ningún servidor.</p>
+</section>
+<section id="app" class="hidden">
+  <div class="app-heading"><div><p class="eyebrow">TU ESPACIO PRIVADO</p><h1>Mis notas</h1></div><button id="lockBtn" class="secondary small">Bloquear</button></div>
+  <input id="search" class="search" placeholder="Buscar notas…">
+  <div id="notesList" class="notes"></div>
+  <button id="addBtn" class="add">＋ Nueva nota</button>
+  <section class="editor panel hidden" id="editor">
+    <label>Título<input id="noteTitle" maxlength="120" placeholder="Ej. Correo personal"></label>
+    <label>Texto<textarea id="noteBody" rows="9" placeholder="Escribe aquí tu texto…"></textarea></label>
+    <div class="actions"><button id="saveBtn">Guardar nota</button><button id="cancelBtn" class="secondary">Cancelar</button><button id="deleteBtn" class="danger hidden">Eliminar</button></div>
+  </section>
+  <p class="footnote">Cifrado local · Sin cuenta · Sin sincronización · Funciona sin conexión tras la primera carga</p>
+</section>
+</main><script src="app.js"></script>
+</body></html>
